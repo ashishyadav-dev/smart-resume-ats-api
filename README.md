@@ -2,6 +2,11 @@
 
 An AI-powered Applicant Tracking System (ATS) backend built with **FastAPI**, **pypdf**, **Pydantic**, and **Google Gemini** (`langchain-google-genai`). It extracts text from uploaded PDF resumes, evaluates them against a Job Description with structured LLM output, rewrites weak bullet points, and provides role-specific ATS keywords.
 
+## Live Deployment (Railway)
+
+- **Base URL:** https://smart-resume-ats-api-production.up.railway.app
+- **Swagger UI:** https://smart-resume-ats-api-production.up.railway.app/docs
+
 ## Features
 
 - **In-Memory PDF Text Extraction (`pdf_service.py`):** Validates `.pdf` extension, enforces a 5 MB file limit, rejects empty/scanned PDFs, and normalizes extracted text into a clean single string using `io.BytesIO` (zero disk writes).
