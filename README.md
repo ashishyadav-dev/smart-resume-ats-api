@@ -6,6 +6,37 @@ An AI-powered Applicant Tracking System (ATS) backend built with **FastAPI**, **
 
 - **Base URL:** https://smart-resume-ats-api-production.up.railway.app
 - **Swagger UI:** https://smart-resume-ats-api-production.up.railway.app/docs
+- **OpenAPI JSON:** https://smart-resume-ats-api-production.up.railway.app/openapi.json
+
+## API Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/` | Health check (`{"message": ..., "status": "OK"}`) |
+| `POST` | `/upload_pdf` | Extract and validate text from an uploaded `.pdf` resume (max 5 MB) |
+| `POST` | `/analyze` | Score uploaded PDF resume against a `job_description` using Gemini |
+| `POST` | `/improve_bullet` | Rewrite a resume bullet point into 3 ATS-friendly versions |
+| `GET` | `/keywords/{job_role}` | Must-have & bonus keywords (`backend-developer`, `ai-engineer`, `data-analyst`, `frontend-developer`) |
+
+### Quick `curl` Examples (Live API)
+
+```bash
+# Health check
+curl https://smart-resume-ats-api-production.up.railway.app/
+
+# Get ATS keywords for backend developer
+curl https://smart-resume-ats-api-production.up.railway.app/keywords/backend-developer
+
+# Improve a resume bullet
+curl -X POST https://smart-resume-ats-api-production.up.railway.app/improve_bullet \
+  -H "Content-Type: application/json" \
+  -d '{"bullet": "Built a backend API in Python", "target_role": "Backend Developer"}'
+
+# Analyze resume PDF against a Job Description
+curl -X POST https://smart-resume-ats-api-production.up.railway.app/analyze \
+  -F "file=@resume.pdf" \
+  -F "job_description=Looking for a Python and FastAPI backend engineer."
+```
 
 ## Features
 
